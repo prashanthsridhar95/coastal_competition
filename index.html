@@ -354,6 +354,9 @@
   .categories .section-head p{color:rgba(255,255,255,0.75);}
   .categories .section-tag{color:var(--gold);}
   .cat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .cat-grid.four{grid-template-columns:repeat(4,1fr);}
+  .cat-group-label{font-family:'Anton',sans-serif; font-size:1.1rem; color:var(--white); margin:34px 0 16px;}
+  .cat-group-label:first-of-type{margin-top:8px;}
   .cat-card{
     background:rgba(255,255,255,0.06); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
     border:1px solid rgba(255,255,255,0.16);
@@ -530,7 +533,7 @@
     .obj-layout{grid-template-columns:1fr; gap:36px;}
     .obj-photo img{height:340px;}
     .obj-photo .cap{left:12px; bottom:-14px; max-width:calc(100% - 24px);}
-    .event-grid, .cat-grid{grid-template-columns:1fr 1fr;}
+    .event-grid, .cat-grid, .cat-grid.four{grid-template-columns:1fr 1fr;}
     .pledge-grid{grid-template-columns:repeat(2,1fr);}
     .cov-layout{grid-template-columns:1fr;}
     .reg-layout{grid-template-columns:1fr;}
@@ -646,7 +649,7 @@
   .hero-badge .num, .totals-strip .n{font-variant-numeric:tabular-nums;}
 
   @media (max-width: 560px){
-    .obj-grid, .event-grid, .cat-grid, .pledge-grid{grid-template-columns:1fr;}
+    .obj-grid, .event-grid, .cat-grid, .cat-grid.four, .pledge-grid{grid-template-columns:1fr;}
     .two-col{grid-template-columns:1fr;}
     section{padding:56px 0;}
   }
@@ -885,23 +888,43 @@
       <div class="section-head">
         <div class="section-tag">AGE CATEGORIES</div>
         <h2>Three brackets, one championship</h2>
-        <p>Team and individual events run separately within each bracket. Turf Cricket is the one event open across all three.</p>
+        <p>Team and individual events have their own categories. Turf Cricket - Super&nbsp;6 is the one event open to all ages.</p>
       </div>
+      <div class="cat-group-label">Team events</div>
       <div class="cat-grid">
         <div class="cat-card">
           <div class="range">14–18</div>
-          <h3>Junior</h3>
+          <h3>Junior Boys</h3>
           <p>Entry point for the championship's youngest coastal athletes.</p>
         </div>
         <div class="cat-card">
           <div class="range">19–25</div>
-          <h3>Youth</h3>
+          <h3>Youth Men</h3>
           <p>The core competitive bracket across all six sports.</p>
         </div>
         <div class="cat-card">
           <div class="range">26–35</div>
-          <h3>Senior Youth</h3>
+          <h3>Senior Youth Men</h3>
           <p>For experienced players carrying the sport in their community.</p>
+        </div>
+      </div>
+      <div class="cat-group-label">Individual events</div>
+      <div class="cat-grid four">
+        <div class="cat-card">
+          <div class="range">9–12</div>
+          <h3>Boys · Girls</h3>
+        </div>
+        <div class="cat-card">
+          <div class="range">13–16</div>
+          <h3>Boys · Girls</h3>
+        </div>
+        <div class="cat-card">
+          <div class="range">17–19</div>
+          <h3>Boys · Girls</h3>
+        </div>
+        <div class="cat-card">
+          <div class="range">Above 19</div>
+          <h3>Men · Women</h3>
         </div>
       </div>
     </div>
@@ -1210,7 +1233,6 @@
  "OPEN FOR ALL": "அனைத்து வயதினருக்குமானது",
  "AGE CATEGORIES": "வயது பிரிவுகள்",
  "Three brackets, one championship": "மூன்று பிரிவினருக்குமான ஒரே விளையாட்டுப் போட்டி “Turf Cricket”.",
- "Team and individual events run separately within each bracket. Turf Cricket is the one event open across all three.": "குழு மற்றும் தனிநபர் போட்டிகள் ஒவ்வொரு பிரிவிலும் தனித்தனியாக நடைபெறும். மூன்று பிரிவுகளுக்கும் திறந்திருக்கும் ஒரே போட்டி டர்ஃப் கிரிக்கெட்.",
  "Junior": "ஜூனியர்",
  "Youth": "இளையோர்",
  "Senior Youth": "மூத்த இளையோர்",
@@ -1331,7 +1353,15 @@
  "Girls 17–19": "சிறுமிகள் 17–19",
  "Women Above 19": "பெண்கள் 19-க்கு மேல்",
  "The age entered does not fit the selected category. Please check both.": "உள்ளிட்ட வயது தேர்ந்தெடுத்த பிரிவுக்குப் பொருந்தவில்லை. இரண்டையும் சரிபார்க்கவும்.",
- "COASTAL SPORTS": "கடலோர விளையாட்டு"
+ "COASTAL SPORTS": "கடலோர விளையாட்டு",
+ "Junior Boys": "ஜூனியர் சிறுவர்கள்",
+ "Youth Men": "இளையோர் ஆண்கள்",
+ "Senior Youth Men": "மூத்த இளையோர் ஆண்கள்",
+ "Boys · Girls": "சிறுவர்கள் · சிறுமிகள்",
+ "Men · Women": "ஆண்கள் · பெண்கள்",
+ "Above 19": "19-க்கு மேல்",
+ "Team and individual events have their own categories. Turf Cricket - Super 6 is the one event open to all ages.": "குழு மற்றும் தனிநபர் போட்டிகளுக்கு தனித்தனி பிரிவுகள் உள்ளன. டர்ஃப் கிரிக்கெட் - சூப்பர் 6 அனைத்து வயதினருக்கும் திறந்த ஒரே போட்டி.",
+ "Open (all ages)": "திறந்த பிரிவு (அனைத்து வயதினர்)"
 };
   var lang = 'en';
   function t(s){ return (lang === 'ta' && TA[s]) || s; }
@@ -1499,7 +1529,17 @@
   }
 
   function currentType(){ return document.querySelector('input[name="entryType"]:checked').value; }
-  function currentCategory(){ return (currentType() === 'team' ? teamCategory : indivCategory).value; }
+  function isTurf(){ return currentType() === 'team' && /^Turf Cricket/.test(eventSelect.value); }
+  function currentCategory(){
+    if(isTurf()) return 'Open (all ages)';
+    return (currentType() === 'team' ? teamCategory : indivCategory).value;
+  }
+  // Turf Cricket is one open bracket, so it has no category dropdown.
+  function showCategoryFields(){
+    var isTeam = currentType() === 'team';
+    teamCategoryField.style.display = (isTeam && !isTurf()) ? '' : 'none';
+    indivCategoryField.style.display = isTeam ? 'none' : '';
+  }
 
   function updateEventOptions(){
     var type = currentType();
@@ -1518,13 +1558,13 @@
     var isTeam = type === 'team';
     teamNameField.style.display = isTeam ? '' : 'none';
     squadSizeField.style.display = isTeam ? '' : 'none';
-    teamCategoryField.style.display = isTeam ? '' : 'none';
-    indivCategoryField.style.display = isTeam ? 'none' : '';
+    showCategoryFields();
     document.getElementById('teamName').required = isTeam;
   }
   document.querySelectorAll('input[name="entryType"]').forEach(function(r){
     r.addEventListener('change', function(){ updateEventOptions(); renderReadout(); });
   });
+  eventSelect.addEventListener('change', function(){ showCategoryFields(); renderReadout(); });
   teamCategory.addEventListener('change', function(){ renderReadout(); });
   indivCategory.addEventListener('change', function(){ renderReadout(); });
   updateEventOptions();
@@ -1540,7 +1580,7 @@
     var age = parseInt(ageInput.value, 10);
     var cat = currentCategory();
     readout.classList.remove('warn');
-    if(!age || !cat || ageFitsCategory(age, cat)){ clearText(readout); readout.classList.remove('show'); return; }
+    if(!age || !cat || isTurf() || ageFitsCategory(age, cat)){ clearText(readout); readout.classList.remove('show'); return; }
     setText(readout, 'The age entered does not fit the selected category. Please check both.');
     readout.classList.add('warn');
     readout.classList.add('show');
@@ -1577,7 +1617,7 @@
     if(!fullName || !gender || !age || !phone || !cluster || !village || !pledged) valid = false;
     if(type === 'team' && !teamName) valid = false;
     var category = currentCategory();
-    if(!category || !ageFitsCategory(age, category)) valid = false;
+    if(isTurf() ? (age < 9 || age > 99) : (!category || !ageFitsCategory(age, category))) valid = false;
     if(phone && !/^[0-9+ ]{7,15}$/.test(phone)) valid = false;
 
     if(!valid){

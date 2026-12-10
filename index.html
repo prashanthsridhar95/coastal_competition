@@ -288,6 +288,7 @@
   .event-card p{margin:0; font-size:0.92rem; color:#43545f; flex-grow:1;}
   .chip-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;}
   .chip{
+    display:inline-flex; align-items:center; gap:5px;
     font-size:0.72rem; font-weight:600; padding:4px 10px; border-radius:var(--pill);
     background:var(--sand-2); color:var(--navy); border:1px solid var(--line);
   }
@@ -671,7 +672,8 @@
   }
 
   /* ---------- CAFE LOGO ---------- */
-  .brand .mark.cafe{margin-left:2px;}
+  .brand .cafe-chip{padding:0; border-radius:12px; box-shadow:none; background:#F6EFE4; overflow:hidden; line-height:0;}
+  .brand .cafe-chip img{display:block; width:46px; height:46px;}
   .hero-logos{display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:26px;}
   .hero-logos .hero-logo{margin-bottom:0; width:112px; height:112px;}
   .cafe-chip{
@@ -701,7 +703,7 @@
     .lang-toggle{margin-left:auto;}
   }
   @media (max-width:480px){
-    .brand .mark.cafe, .brand small{display:none;}
+    .brand small{display:none;}
     .hero-logos .hero-logo{width:96px; height:96px;}
     .hero-logos .cafe-chip{height:96px;}
   }
@@ -713,9 +715,7 @@
 <nav class="site-nav">
   <div class="wrap">
     <div class="brand">
-      <img class="mark" src="images/logo.jpg" alt="Coastal Sports Championship logo">
-      <img class="mark cafe" src="images/cafe-logo-icon.png" alt="CAFE — Coastal Area Fisherman Empowerment Trust logo">
-      <span>COASTAL SPORTS<br><small>CHAMPIONSHIP · TN &amp; PUDUCHERRY</small></span>
+      <span class="cafe-chip"><img src="images/cafe-logo-icon.png" alt="CAFE — Coastal Area Fisherman Empowerment Trust logo"></span>
     </div>
     <div class="nav-links" id="navLinks">
       <button class="link-btn" data-scroll="about">About</button>
@@ -814,7 +814,7 @@
         </div>
       </div>
 
-      <div class="events-group-label">Team events <span class="count">Junior · Youth · Senior Youth</span></div>
+      <div class="events-group-label">Team events</div>
       <div class="event-grid">
         <div class="event-card photo">
           <div class="ec-photo-layer" style="background-image:url('images/volleyball-court.jpg'); background-position:center 30%"></div>
@@ -822,7 +822,7 @@
           <div class="ec-body">
             <h3>Volleyball</h3>
             <p>Six-a-side matches at the village-group stage, narrowing down to one qualifier per group.</p>
-            <div class="chip-row"><span class="chip">Team</span><span class="chip">All 3 categories</span></div>
+            <div class="chip-row"><span class="chip">Team</span><span class="chip">All 3 categories</span><span class="chip players"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>6+6 players</span></div>
           </div>
         </div>
         <div class="event-card photo">
@@ -831,7 +831,7 @@
           <div class="ec-body">
             <h3>Kabaddi</h3>
             <p>A coastal favourite — raid-based rounds run through the same group and cluster structure.</p>
-            <div class="chip-row"><span class="chip">Team</span><span class="chip">All 3 categories</span></div>
+            <div class="chip-row"><span class="chip">Team</span><span class="chip">All 3 categories</span><span class="chip players"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>7+7 players</span></div>
           </div>
         </div>
         <div class="event-card photo">
@@ -840,12 +840,12 @@
           <div class="ec-body">
             <h3>Kho-Kho</h3>
             <p>Fast-paced chasing and dodging, run in groups within each of the five clusters.</p>
-            <div class="chip-row"><span class="chip">Team</span><span class="chip">All 3 categories</span></div>
+            <div class="chip-row"><span class="chip">Team</span><span class="chip">All 3 categories</span><span class="chip players"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>9+3 players</span></div>
           </div>
         </div>
       </div>
 
-      <div class="events-group-label">Individual events <span class="count">Junior · Youth · Senior Youth</span></div>
+      <div class="events-group-label">Individual events</div>
       <div class="event-grid">
         <div class="event-card photo">
           <div class="ec-photo-layer" style="background-image:url('images/yogasana-meditation.jpg'); background-position:center"></div>
@@ -853,7 +853,7 @@
           <div class="ec-body">
             <h3>Yogasana</h3>
             <p>Judged individually on form and control, scored separately within each age category.</p>
-            <div class="chip-row"><span class="chip">Individual</span><span class="chip">All 3 categories</span></div>
+            <div class="chip-row"><span class="chip">Individual</span><span class="chip">4 categories</span></div>
           </div>
         </div>
         <div class="event-card photo">
@@ -862,7 +862,7 @@
           <div class="ec-body">
             <h3>Silambam</h3>
             <p>Traditional Tamil stick-martial-art, contested one-on-one through to the cluster final.</p>
-            <div class="chip-row"><span class="chip">Individual</span><span class="chip">All 3 categories</span></div>
+            <div class="chip-row"><span class="chip">Individual</span><span class="chip">4 categories</span></div>
           </div>
         </div>
         <div class="open-banner photo" style="grid-column: span 1;">
@@ -870,7 +870,7 @@
           <div class="left">
             <div class="icon-badge">TC</div>
             <div>
-              <h3>Turf Cricket</h3>
+              <h3>Turf Cricket - Super&nbsp;6</h3>
               <p>One open bracket across all age categories — everyone competes together.</p>
             </div>
           </div>
@@ -999,9 +999,17 @@
                   <label for="eventSelect">Choose your event <span class="req">*</span></label>
                   <select id="eventSelect" required></select>
                 </div>
+                <div class="field" id="indivCategoryField">
+                  <label for="indivCategory">Category <span class="req">*</span></label>
+                  <select id="indivCategory"></select>
+                </div>
                 <div class="field" id="teamNameField">
                   <label for="teamName">Team name <span class="req">*</span></label>
                   <input type="text" id="teamName" placeholder="e.g. Ramanathapuram Wave Riders">
+                </div>
+                <div class="field" id="teamCategoryField">
+                  <label for="teamCategory">Category <span class="req">*</span></label>
+                  <select id="teamCategory"></select>
                 </div>
                 <div class="field" id="squadSizeField">
                   <label for="squadSize">Number of players</label>
@@ -1029,7 +1037,7 @@
                 <div class="two-col">
                   <div class="field">
                     <label for="age">Age <span class="req">*</span></label>
-                    <input type="number" id="age" min="14" max="35" required>
+                    <input type="number" id="age" min="9" max="99" required>
                   </div>
                   <div class="field">
                     <label for="phone">Phone number <span class="req">*</span></label>
@@ -1093,7 +1101,7 @@
               <li>Team events need a team name and a captain's contact details.</li>
               <li>Individual events (Yogasana, Silambam) register one athlete at a time.</li>
               <li>Turf Cricket is a single open bracket across all three age categories.</li>
-              <li>Your age determines your category: Junior 14–18, Youth 19–25, Senior Youth 26–35.</li>
+              <li>Pick the category that fits your age. Teams: Junior Boys 14–18, Youth Men 19–25, Senior Youth Men 26–35. Individuals: Boys or Girls 9–12, 13–16, 17–19, and Men or Women above 19.</li>
             </ul>
           </div>
           <div class="side-card">
@@ -1148,8 +1156,6 @@
 (function(){
   // ---------- Language (English / Tamil) ----------
   var TA = {
- "COASTAL SPORTS": "கடலோர விளையாட்டு",
- "CHAMPIONSHIP · TN & PUDUCHERRY": "சாம்பியன்ஷிப் · தமிழ்நாடு & புதுச்சேரி",
  "About": "எங்களைப் பற்றி",
  "Events": "போட்டிகள்",
  "Categories": "பிரிவுகள்",
@@ -1159,25 +1165,25 @@
  "CHAMPIONSHIP": "சாம்பியன்ஷிப்",
  "A championship built for India's fishing-community youth — six sports, three age categories, and": "இந்தியாவின் மீனவ சமூக இளைஞர்களுக்காக உருவாக்கப்பட்ட சாம்பியன்ஷிப் — ஆறு விளையாட்டுகள், மூன்று வயது பிரிவுகள், மற்றும்",
  "one shot at the finals": "இறுதிப் போட்டிக்கான ஒரு வாய்ப்பு",
- ", spanning 608 villages along the coast.": ", கடற்கரையோரம் 608 கிராமங்களில் பரவியுள்ளது.",
+ ", spanning 608 villages along the coast.": ", கடற்கரையோரம் 608 கிராமங்களில் நடைபெறுகிறது.",
  "\"Healthy Youth – Strong Coast – Strong Nation\"": "\"ஆரோக்கியமான இளைஞர்கள் – வலுவான கடற்கரை – வலுவான தேசம்\"",
  "Register your entry": "உங்கள் பதிவைச் செய்யுங்கள்",
  "See the events": "போட்டிகளைப் பாருங்கள்",
- "Regional clusters": "பிராந்திய கிளஸ்டர்கள்",
+ "Regional clusters": "பிராந்திய மண்டலங்கள்",
  "Sports": "விளையாட்டுகள்",
  "Age categories": "வயது பிரிவுகள்",
  "608 villages": "608 கிராமங்கள்",
  "along the Tamil Nadu & Puducherry coast": "தமிழ்நாடு & புதுச்சேரி கடற்கரையோரம்",
- "WHY THIS CHAMPIONSHIP": "ஏன் இந்த சாம்பியன்ஷிப்",
- "Built around the coast,": "கடற்கரையை மையமாகக் கொண்டது,",
- "for the coast": "கடற்கரைக்காகவே",
- "Every match, cluster and category is designed around one goal: giving fishing-community youth a real stage to compete on.": "ஒவ்வொரு போட்டியும், கிளஸ்டரும், பிரிவும் ஒரே இலக்கை நோக்கி வடிவமைக்கப்பட்டுள்ளன: மீனவ சமூக இளைஞர்களுக்குப் போட்டியிட ஒரு உண்மையான மேடையை அளிப்பது.",
+ "WHY THIS CHAMPIONSHIP": "ஏன் இந்த போட்டிகள்",
+ "Built around the coast,": "கடற்கரையோர",
+ "for the coast": "இளைஞர்களுக்காக",
+ "Every match, cluster and category is designed around one goal: giving fishing-community youth a real stage to compete on.": "ஒவ்வொரு போட்டியும், மண்டலமும், பிரிவும் ஒரே இலக்கை நோக்கி வடிவமைக்கப்பட்டுள்ளன: மீனவ சமூக இளைஞர்களுக்குப் போட்டியிட ஒரு உண்மையான மேடையை அளிப்பது.",
  "Promote sports among coastal youth": "கடலோர இளைஞர்களிடையே விளையாட்டை ஊக்குவித்தல்",
- "Structured, well-organised competition brought directly into 608 coastal villages.": "608 கடலோர கிராமங்களுக்கே நேரடியாகக் கொண்டுவரப்படும் முறையான, சிறப்பாக ஒருங்கிணைக்கப்பட்ட போட்டிகள்.",
+ "Structured, well-organised competition brought directly into 608 coastal villages.": "608 கடலோர கிராமங்களை நேரடியாக தேடிவரும், சிறப்பாக ஒருங்கிணைக்கப்பட்ட விளையாட்டுப் போட்டிகள்.",
  "Identify talent": "திறமைகளைக் கண்டறிதல்",
- "A group-to-finals format that surfaces the strongest players and teams from every cluster.": "ஒவ்வொரு கிளஸ்டரிலிருந்தும் சிறந்த வீரர்களையும் அணிகளையும் வெளிக்கொணரும், குழு நிலையிலிருந்து இறுதிப் போட்டி வரையிலான அமைப்பு.",
+ "A group-to-finals format that surfaces the strongest players and teams from every cluster.": "ஒவ்வொரு மண்டலத்திலிருந்தும் சிறந்த வீரர்களையும் அணிகளையும் வெளிக்கொணரும், குழு நிலையிலிருந்து இறுதிப் போட்டி வரையிலான அமைப்பு.",
  "Strengthen coastal communities": "கடலோர சமூகங்களை வலுப்படுத்துதல்",
- "A shared championship that brings villages, clusters and regions together around sport.": "கிராமங்களையும் கிளஸ்டர்களையும் பகுதிகளையும் விளையாட்டின் மூலம் ஒன்றிணைக்கும் பொதுவான சாம்பியன்ஷிப்.",
+ "A shared championship that brings villages, clusters and regions together around sport.": "கிராமங்களையும் மண்டலங்களையும் பகுதிகளையும் விளையாட்டின் மூலம் ஒன்றிணைக்கும் பொதுவான சாம்பியன்ஷிப்.",
  "THE FORMAT": "போட்டி அமைப்பு",
  "Six sports,": "ஆறு விளையாட்டுகள்,",
  "three categories": "மூன்று பிரிவுகள்",
@@ -1185,26 +1191,25 @@
  "608 VILLAGES · ONE STAGE": "608 கிராமங்கள் · ஒரே மேடை",
  "Every group has a champion in the making": "ஒவ்வொரு குழுவிலும் ஒரு சாம்பியன் உருவாகிக்கொண்டிருக்கிறார்",
  "Team events": "குழுப் போட்டிகள்",
- "Junior · Youth · Senior Youth": "ஜூனியர் · இளையோர் · மூத்த இளையோர்",
  "Volleyball": "வாலிபால்",
  "Six-a-side matches at the village-group stage, narrowing down to one qualifier per group.": "கிராம குழு நிலையில் ஆறு பேர் கொண்ட அணிகளின் ஆட்டங்கள்; ஒவ்வொரு குழுவிலிருந்தும் ஒரு அணி தகுதி பெறும்.",
  "Team": "குழு",
  "All 3 categories": "மூன்று பிரிவுகளும்",
  "Kabaddi": "கபடி",
- "A coastal favourite — raid-based rounds run through the same group and cluster structure.": "கடலோரப் பகுதிகளின் விருப்பமான விளையாட்டு — அதே குழு மற்றும் கிளஸ்டர் அமைப்பில் ரெய்டு அடிப்படையிலான சுற்றுகள் நடைபெறும்.",
+ "A coastal favourite — raid-based rounds run through the same group and cluster structure.": "கடலோரப் பகுதிகளின் விருப்பமான விளையாட்டு — அதே குழு மற்றும் மண்டல அமைப்பில் ரெய்டு அடிப்படையிலான சுற்றுகள் நடைபெறும்.",
  "Kho-Kho": "கோ-கோ",
- "Fast-paced chasing and dodging, run in groups within each of the five clusters.": "வேகமான துரத்தலும் தப்பித்தலும் கொண்ட ஆட்டம்; ஐந்து கிளஸ்டர்களிலும் குழுக்களாக நடைபெறும்.",
+ "Fast-paced chasing and dodging, run in groups within each of the five clusters.": "வேகமான துரத்தலும் தப்பித்தலும் கொண்ட ஆட்டம்; ஐந்து மண்டலங்களிலும் குழுக்களாக நடைபெறும்.",
  "Individual events": "தனிநபர் போட்டிகள்",
  "Yogasana": "யோகாசனம்",
  "Judged individually on form and control, scored separately within each age category.": "உடல் அமைப்பு மற்றும் கட்டுப்பாட்டின் அடிப்படையில் தனித்தனியாக மதிப்பிடப்படும்; ஒவ்வொரு வயது பிரிவிலும் தனியாக மதிப்பெண் வழங்கப்படும்.",
  "Individual": "தனிநபர்",
  "Silambam": "சிலம்பம்",
- "Traditional Tamil stick-martial-art, contested one-on-one through to the cluster final.": "பாரம்பரிய தமிழ் கம்பு சண்டைக் கலை; கிளஸ்டர் இறுதிப் போட்டி வரை நேருக்கு நேர் போட்டி நடைபெறும்.",
+ "Traditional Tamil stick-martial-art, contested one-on-one through to the cluster final.": "பாரம்பரிய தமிழ் கம்பு சண்டைக் கலை; மண்டல இறுதிப் போட்டி வரை நேருக்கு நேர் போட்டி நடைபெறும்.",
  "Turf Cricket": "டர்ஃப் கிரிக்கெட்",
  "One open bracket across all age categories — everyone competes together.": "அனைத்து வயது பிரிவினருக்குமான ஒரே திறந்த பிரிவு — அனைவரும் ஒன்றாகப் போட்டியிடுவர்.",
- "OPEN FOR ALL": "அனைவருக்கும் திறந்தது",
+ "OPEN FOR ALL": "அனைத்து வயதினருக்குமானது",
  "AGE CATEGORIES": "வயது பிரிவுகள்",
- "Three brackets, one championship": "மூன்று பிரிவுகள், ஒரே சாம்பியன்ஷிப்",
+ "Three brackets, one championship": "மூன்று பிரிவினருக்குமான ஒரே விளையாட்டுப் போட்டி “Turf Cricket”.",
  "Team and individual events run separately within each bracket. Turf Cricket is the one event open across all three.": "குழு மற்றும் தனிநபர் போட்டிகள் ஒவ்வொரு பிரிவிலும் தனித்தனியாக நடைபெறும். மூன்று பிரிவுகளுக்கும் திறந்திருக்கும் ஒரே போட்டி டர்ஃப் கிரிக்கெட்.",
  "Junior": "ஜூனியர்",
  "Youth": "இளையோர்",
@@ -1214,8 +1219,8 @@
  "For experienced players carrying the sport in their community.": "தங்கள் சமூகத்தில் விளையாட்டை முன்னெடுத்துச் செல்லும் அனுபவமிக்க வீரர்களுக்கு.",
  "PATH TO THE FINALS": "இறுதிப் போட்டிக்கான பாதை",
  "From village group to championship final": "கிராம குழுவிலிருந்து சாம்பியன்ஷிப் இறுதிப் போட்டி வரை",
- "Every cluster runs its own group stage. One winner comes out of every group, and all group winners meet at the finals.": "ஒவ்வொரு கிளஸ்டரும் தனது குழு நிலைப் போட்டிகளை நடத்தும். ஒவ்வொரு குழுவிலிருந்தும் ஒரு வெற்றியாளர் தேர்வாகி, அனைத்து குழு வெற்றியாளர்களும் இறுதிப் போட்டியில் மோதுவர்.",
- "CLUSTER LEVEL — 5 CLUSTERS, 12 GROUPS": "கிளஸ்டர் நிலை — 5 கிளஸ்டர்கள், 12 குழுக்கள்",
+ "Every cluster runs its own group stage. One winner comes out of every group, and all group winners meet at the finals.": "ஒவ்வொரு மண்டலமும் தனது குழு நிலைப் போட்டிகளை நடத்தும். ஒவ்வொரு குழுவிலிருந்தும் ஒரு வெற்றியாளர் தேர்வாகி, அனைத்து குழு வெற்றியாளர்களும் இறுதிப் போட்டியில் மோதுவர்.",
+ "CLUSTER LEVEL — 5 CLUSTERS, 12 GROUPS": "மண்டல நிலை — 5 மண்டலங்கள், 12 குழுக்கள்",
  "Ramanathapuram": "ராமநாதபுரம்",
  "Nagapattinam": "நாகப்பட்டினம்",
  "Puducherry": "புதுச்சேரி",
@@ -1232,7 +1237,7 @@
  "COASTAL IDENTITY": "கடலோர அடையாளம்",
  "Every participant takes": "ஒவ்வொரு பங்கேற்பாளரும் எடுக்கும்",
  "the pledge": "உறுதிமொழி",
- "Before stepping onto the field, every athlete commits to five things that matter beyond the scoreboard.": "களத்தில் இறங்குவதற்கு முன், ஒவ்வொரு வீரரும் மதிப்பெண்ணுக்கு அப்பாற்பட்ட ஐந்து விஷயங்களுக்கு உறுதியளிக்கிறார்.",
+ "Before stepping onto the field, every athlete commits to five things that matter beyond the scoreboard.": "களத்தில் இறங்குவதற்கு முன், ஒவ்வொரு வீரரும் மதிப்பெண்ணுக்கு அப்பாற்பட்டு ஐந்து விஷயங்களுக்கு உறுதியளிக்கிறார்கள்.",
  "Marine Conservation": "கடல் வளப் பாதுகாப்பு",
  "Fishermen Welfare": "மீனவர் நலன்",
  "Coastal Cleanliness": "கடற்கரைத் தூய்மை",
@@ -1263,26 +1268,26 @@
  "Other": "மற்றவை",
  "Age": "வயது",
  "Phone number": "தொலைபேசி எண்",
- "Village & cluster": "கிராமம் & கிளஸ்டர்",
- "Cluster": "கிளஸ்டர்",
- "Select cluster": "கிளஸ்டரைத் தேர்ந்தெடுக்கவும்",
+ "Village & cluster": "கிராமம் & மண்டலம்",
+ "Cluster": "மண்டலம்",
+ "Select cluster": "மண்டலத்தைத் தேர்ந்தெடுக்கவும்",
  "Village": "கிராமம்",
  "Emergency contact number": "அவசரத் தொடர்பு எண்",
  "I take the Coastal Athlete's Pledge — committing to marine conservation, fishermen welfare, coastal cleanliness, staying drug-free, and national unity.": "நான் கடலோர வீரரின் உறுதிமொழியை ஏற்கிறேன் — கடல் வளப் பாதுகாப்பு, மீனவர் நலன், கடற்கரைத் தூய்மை, போதையற்ற வாழ்க்கை மற்றும் தேசிய ஒருமைப்பாட்டிற்கு உறுதியளிக்கிறேன்.",
  "Submit registration": "பதிவைச் சமர்ப்பிக்கவும்",
  "Registration received": "பதிவு பெறப்பட்டது",
- "Keep your registration ID — the cluster coordinator will use it to confirm your group and schedule.": "உங்கள் பதிவு எண்ணைப் பத்திரமாக வைத்திருங்கள் — உங்கள் குழு மற்றும் அட்டவணையை உறுதிப்படுத்த கிளஸ்டர் ஒருங்கிணைப்பாளர் இதைப் பயன்படுத்துவார்.",
+ "Keep your registration ID — the cluster coordinator will use it to confirm your group and schedule.": "உங்கள் பதிவு எண்ணைப் பத்திரமாக வைத்திருங்கள் — உங்கள் குழு மற்றும் அட்டவணையை உறுதிப்படுத்த மண்டல ஒருங்கிணைப்பாளர் இதைப் பயன்படுத்துவார்.",
  "Register another entry": "மற்றொரு பதிவைச் செய்யுங்கள்",
  "Before you register": "பதிவு செய்வதற்கு முன்",
  "Team events need a team name and a captain's contact details.": "குழுப் போட்டிகளுக்கு அணியின் பெயரும் அணித் தலைவரின் தொடர்பு விவரங்களும் தேவை.",
  "Individual events (Yogasana, Silambam) register one athlete at a time.": "தனிநபர் போட்டிகளில் (யோகாசனம், சிலம்பம்) ஒரு நேரத்தில் ஒரு வீரரே பதிவு செய்யலாம்.",
  "Turf Cricket is a single open bracket across all three age categories.": "டர்ஃப் கிரிக்கெட் மூன்று வயது பிரிவுகளுக்குமான ஒரே திறந்த பிரிவு.",
- "Your age determines your category: Junior 14–18, Youth 19–25, Senior Youth 26–35.": "உங்கள் வயதே உங்கள் பிரிவைத் தீர்மானிக்கும்: ஜூனியர் 14–18, இளையோர் 19–25, மூத்த இளையோர் 26–35.",
+ "Pick the category that fits your age. Teams: Junior Boys 14–18, Youth Men 19–25, Senior Youth Men 26–35. Individuals: Boys or Girls 9–12, 13–16, 17–19, and Men or Women above 19.": "உங்கள் வயதுக்குப் பொருந்தும் பிரிவைத் தேர்ந்தெடுக்கவும். குழுக்கள்: ஜூனியர் சிறுவர்கள் 14–18, இளையோர் ஆண்கள் 19–25, மூத்த இளையோர் ஆண்கள் 26–35. தனிநபர்: சிறுவர்கள் அல்லது சிறுமிகள் 9–12, 13–16, 17–19, மற்றும் 19-க்கு மேற்பட்ட ஆண்கள் அல்லது பெண்கள்.",
  "Need help?": "உதவி தேவையா?",
- "Contact your cluster coordinator or reach the organising committee for registration support.": "பதிவு தொடர்பான உதவிக்கு உங்கள் கிளஸ்டர் ஒருங்கிணைப்பாளரையோ ஏற்பாட்டுக் குழுவையோ தொடர்பு கொள்ளுங்கள்.",
+ "Contact your cluster coordinator or reach the organising committee for registration support.": "பதிவு தொடர்பான உதவிக்கு உங்கள் மண்டல ஒருங்கிணைப்பாளரையோ ஏற்பாட்டுக் குழுவையோ தொடர்பு கொள்ளுங்கள்.",
  "Coastal Sports Championship": "கடலோர விளையாட்டு சாம்பியன்ஷிப்",
- "A championship for fishing-community youth across Tamil Nadu & Puducherry — 608 villages, 5 clusters, 6 sports, 3 age categories.": "தமிழ்நாடு & புதுச்சேரி முழுவதும் உள்ள மீனவ சமூக இளைஞர்களுக்கான சாம்பியன்ஷிப் — 608 கிராமங்கள், 5 கிளஸ்டர்கள், 6 விளையாட்டுகள், 3 வயது பிரிவுகள்.",
- "Clusters": "கிளஸ்டர்கள்",
+ "A championship for fishing-community youth across Tamil Nadu & Puducherry — 608 villages, 5 clusters, 6 sports, 3 age categories.": "தமிழ்நாடு & புதுச்சேரி முழுவதும் உள்ள மீனவ சமூக இளைஞர்களுக்கான சாம்பியன்ஷிப் — 608 கிராமங்கள், 5 மண்டலங்கள், 6 விளையாட்டுகள், 3 வயது பிரிவுகள்.",
+ "Clusters": "மண்டலங்கள்",
  "Championship": "சாம்பியன்ஷிப்",
  "Registration": "பதிவு",
  "Coastal Sports Championship · Tamil Nadu & Puducherry": "கடலோர விளையாட்டு சாம்பியன்ஷிப் · தமிழ்நாடு & புதுச்சேரி",
@@ -1300,17 +1305,33 @@
  "e.g. 12": "எ.கா. 12",
  "10-digit mobile number": "10 இலக்க கைபேசி எண்",
  "A second contact number, if different": "வேறு எண் இருந்தால், இரண்டாவது தொடர்பு எண்",
- "Turf Cricket (Open Category — all ages)": "டர்ஃப் கிரிக்கெட் (திறந்த பிரிவு — அனைத்து வயதினர்)",
- "Junior (14–18)": "ஜூனியர் (14–18)",
- "Youth (19–25)": "இளையோர் (19–25)",
- "Senior Youth (26–35)": "மூத்த இளையோர் (26–35)",
- "Category:": "பிரிவு:",
  "Category": "பிரிவு",
  "Name": "பெயர்",
- "This championship runs Junior (14–18) to Senior Youth (26–35). Please check the age entered.": "இந்த சாம்பியன்ஷிப் ஜூனியர் (14–18) முதல் மூத்த இளையோர் (26–35) வரை நடைபெறுகிறது. உள்ளிட்ட வயதைச் சரிபார்க்கவும்.",
  "We could not save your registration just now. Please try again.": "இப்போது உங்கள் பதிவைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
  "Saving your registration…": "உங்கள் பதிவு சேமிக்கப்படுகிறது…",
- "Coastal Sports Championship — Tamil Nadu & Puducherry": "கடலோர விளையாட்டு சாம்பியன்ஷிப் — தமிழ்நாடு & புதுச்சேரி"
+ "Coastal Sports Championship — Tamil Nadu & Puducherry": "கடலோர விளையாட்டு சாம்பியன்ஷிப் — தமிழ்நாடு & புதுச்சேரி",
+ "6+6 players": "6+6 வீரர்கள்",
+ "7+7 players": "7+7 வீரர்கள்",
+ "9+3 players": "9+3 வீரர்கள்",
+ "4 categories": "4 பிரிவுகள்",
+ "Turf Cricket - Super 6": "டர்ஃப் கிரிக்கெட் - சூப்பர் 6",
+ "Turf Cricket - Super 6 (Open Category — all ages)": "டர்ஃப் கிரிக்கெட் - சூப்பர் 6 (திறந்த பிரிவு — அனைத்து வயதினர்)",
+ "Select category": "பிரிவைத் தேர்ந்தெடுக்கவும்",
+ "Junior Boys 14–18": "ஜூனியர் சிறுவர்கள் 14–18",
+ "Youth Men 19–25": "இளையோர் ஆண்கள் 19–25",
+ "Senior Youth Men 26–35": "மூத்த இளையோர் ஆண்கள் 26–35",
+ "Boys": "சிறுவர்கள்",
+ "Girls": "சிறுமிகள்",
+ "Boys 9–12": "சிறுவர்கள் 9–12",
+ "Boys 13–16": "சிறுவர்கள் 13–16",
+ "Boys 17–19": "சிறுவர்கள் 17–19",
+ "Men Above 19": "ஆண்கள் 19-க்கு மேல்",
+ "Girls 9–12": "சிறுமிகள் 9–12",
+ "Girls 13–16": "சிறுமிகள் 13–16",
+ "Girls 17–19": "சிறுமிகள் 17–19",
+ "Women Above 19": "பெண்கள் 19-க்கு மேல்",
+ "The age entered does not fit the selected category. Please check both.": "உள்ளிட்ட வயது தேர்ந்தெடுத்த பிரிவுக்குப் பொருந்தவில்லை. இரண்டையும் சரிபார்க்கவும்.",
+ "COASTAL SPORTS": "கடலோர விளையாட்டு"
 };
   var lang = 'en';
   function t(s){ return (lang === 'ta' && TA[s]) || s; }
@@ -1421,15 +1442,67 @@
 
   // ---------- Event options based on entry type ----------
   var eventsByType = {
-    team: ['Volleyball', 'Kabaddi', 'Kho-Kho', 'Turf Cricket (Open Category — all ages)'],
+    team: ['Volleyball', 'Kabaddi', 'Kho-Kho', 'Turf Cricket - Super 6 (Open Category — all ages)'],
     individual: ['Yogasana', 'Silambam']
   };
   var eventSelect = document.getElementById('eventSelect');
   var teamNameField = document.getElementById('teamNameField');
   var squadSizeField = document.getElementById('squadSizeField');
+  var teamCategoryField = document.getElementById('teamCategoryField');
+  var indivCategoryField = document.getElementById('indivCategoryField');
+  var teamCategory = document.getElementById('teamCategory');
+  var indivCategory = document.getElementById('indivCategory');
+
+  // Category lists: [label, minAge, maxAge]. Labels are what gets saved to the sheet (always English).
+  var teamCategories = [
+    ['Junior Boys 14–18', 14, 18],
+    ['Youth Men 19–25', 19, 25],
+    ['Senior Youth Men 26–35', 26, 35]
+  ];
+  var indivCategories = [
+    ['Boys', [['Boys 9–12', 9, 12], ['Boys 13–16', 13, 16], ['Boys 17–19', 17, 19], ['Men Above 19', 20, 120]]],
+    ['Girls', [['Girls 9–12', 9, 12], ['Girls 13–16', 13, 16], ['Girls 17–19', 17, 19], ['Women Above 19', 20, 120]]]
+  ];
+  var ageRanges = {};
+  teamCategories.forEach(function(c){ ageRanges[c[0]] = [c[1], c[2]]; });
+  indivCategories.forEach(function(g){ g[1].forEach(function(c){ ageRanges[c[0]] = [c[1], c[2]]; }); });
+
+  // Restore a previous selection only if that value is still one of the options
+  // (switching between team and individual swaps the event list).
+  function keepValue(select, val){
+    if(!val) return;
+    for(var i = 0; i < select.options.length; i++){
+      if(select.options[i].value === val){ select.value = val; return; }
+    }
+  }
+
+  function fillCategory(select, groups){
+    var prev = select.value;
+    select.innerHTML = '';
+    var ph = document.createElement('option');
+    ph.value = ''; ph.textContent = t('Select category');
+    select.appendChild(ph);
+    groups.forEach(function(g){
+      var parent = select;
+      if(g.label){
+        parent = document.createElement('optgroup');
+        parent.label = t(g.label);
+        select.appendChild(parent);
+      }
+      g.items.forEach(function(c){
+        var opt = document.createElement('option');
+        opt.value = c; opt.textContent = t(c);
+        parent.appendChild(opt);
+      });
+    });
+    keepValue(select, prev);
+  }
+
+  function currentType(){ return document.querySelector('input[name="entryType"]:checked').value; }
+  function currentCategory(){ return (currentType() === 'team' ? teamCategory : indivCategory).value; }
 
   function updateEventOptions(){
-    var type = document.querySelector('input[name="entryType"]:checked').value;
+    var type = currentType();
     var prev = eventSelect.value;
     eventSelect.innerHTML = '';
     eventsByType[type].forEach(function(ev){
@@ -1437,38 +1510,39 @@
       opt.value = ev; opt.textContent = t(ev);
       eventSelect.appendChild(opt);
     });
-    if(prev) eventSelect.value = prev;
+    keepValue(eventSelect, prev);
+    fillCategory(teamCategory, [{items: teamCategories.map(function(c){ return c[0]; })}]);
+    fillCategory(indivCategory, indivCategories.map(function(g){
+      return {label: g[0], items: g[1].map(function(c){ return c[0]; })};
+    }));
     var isTeam = type === 'team';
     teamNameField.style.display = isTeam ? '' : 'none';
     squadSizeField.style.display = isTeam ? '' : 'none';
+    teamCategoryField.style.display = isTeam ? '' : 'none';
+    indivCategoryField.style.display = isTeam ? 'none' : '';
     document.getElementById('teamName').required = isTeam;
   }
   document.querySelectorAll('input[name="entryType"]').forEach(function(r){
-    r.addEventListener('change', updateEventOptions);
+    r.addEventListener('change', function(){ updateEventOptions(); renderReadout(); });
   });
+  teamCategory.addEventListener('change', function(){ renderReadout(); });
+  indivCategory.addEventListener('change', function(){ renderReadout(); });
   updateEventOptions();
 
-  // ---------- Age -> category readout ----------
+  // ---------- Age must fit the chosen category ----------
   var ageInput = document.getElementById('age');
   var readout = document.getElementById('categoryReadout');
-  function categoryForAge(age){
-    if(age >= 14 && age <= 18) return 'Junior (14–18)';
-    if(age >= 19 && age <= 25) return 'Youth (19–25)';
-    if(age >= 26 && age <= 35) return 'Senior Youth (26–35)';
-    return null;
+  function ageFitsCategory(age, cat){
+    var r = ageRanges[cat];
+    return !!r && age >= r[0] && age <= r[1];
   }
   function renderReadout(){
     var age = parseInt(ageInput.value, 10);
+    var cat = currentCategory();
     readout.classList.remove('warn');
-    if(!age){ clearText(readout); readout.classList.remove('show'); return; }
-    var cat = categoryForAge(age);
-    if(cat){
-      readout.removeAttribute('data-k');
-      readout.textContent = t('Category:') + ' ' + t(cat);
-    } else {
-      setText(readout, 'This championship runs Junior (14–18) to Senior Youth (26–35). Please check the age entered.');
-      readout.classList.add('warn');
-    }
+    if(!age || !cat || ageFitsCategory(age, cat)){ clearText(readout); readout.classList.remove('show'); return; }
+    setText(readout, 'The age entered does not fit the selected category. Please check both.');
+    readout.classList.add('warn');
     readout.classList.add('show');
   }
   ageInput.addEventListener('input', renderReadout);
@@ -1502,7 +1576,8 @@
     var valid = true;
     if(!fullName || !gender || !age || !phone || !cluster || !village || !pledged) valid = false;
     if(type === 'team' && !teamName) valid = false;
-    if(!categoryForAge(age)) valid = false;
+    var category = currentCategory();
+    if(!category || !ageFitsCategory(age, category)) valid = false;
     if(phone && !/^[0-9+ ]{7,15}$/.test(phone)) valid = false;
 
     if(!valid){
@@ -1521,7 +1596,7 @@
       fullName: fullName,
       gender: gender,
       age: age,
-      category: categoryForAge(age),
+      category: category,
       phone: phone,
       cluster: cluster,
       village: village,

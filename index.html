@@ -302,7 +302,7 @@
   .icon-badge.c-coral{background:var(--coral);}
   .event-card h3{font-size:1.2rem;}
   .event-card p{margin:0; font-size:0.92rem; color:#43545f; flex-grow:1;}
-  input[readonly]{background:var(--sand-2); color:var(--navy); font-weight:600; cursor:default;}
+  input[readonly], input:disabled{background:var(--sand-2); color:var(--navy); font-weight:600; cursor:not-allowed; opacity:1; -webkit-text-fill-color:var(--navy);}
   .chip-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;}
   .chip{
     display:inline-flex; align-items:center; gap:5px;
@@ -1059,7 +1059,7 @@
                 </div>
                 <div class="field" id="squadSizeField">
                   <label for="squadSize">Number of players</label>
-                  <input type="text" id="squadSize" readonly tabindex="-1">
+                  <input type="text" id="squadSize" disabled>
                 </div>
               </fieldset>
 
@@ -1562,7 +1562,7 @@
   }
   // Turf Cricket is one open bracket, so it has no category dropdown.
   // Team size is fixed by the sport (playing squad + substitutes). Turf Cricket's size isn't set, so no field.
-  var squadBySport = {'Volleyball': '6+6', 'Kabaddi': '7+7', 'Kho-Kho': '9+3'};
+  var squadBySport = {'Volleyball': '6', 'Kabaddi': '7', 'Kho-Kho': '9'};
   function showCategoryFields(){
     var isTeam = currentType() === 'team';
     var squad = isTeam ? squadBySport[eventSelect.value] : null;

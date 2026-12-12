@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ta">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1469,7 +1469,6 @@
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
     });
     if(typeof updateEventOptions === 'function'){ renderDistricts(); updateEventOptions(); renderReadout(); renderConfirmSummary(); }
-    if(persist){ try{ localStorage.setItem('lang', lang); }catch(e){} }
   }
   document.querySelectorAll('.lang-toggle button').forEach(function(b){
     b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang'), true); });
@@ -1599,7 +1598,7 @@
   }
   // Turf Cricket is one open bracket, so it has no category dropdown.
   // Team size is fixed by the sport (playing squad + substitutes). Turf Cricket's size isn't set, so no field.
-  var squadBySport = {'Volleyball': '6', 'Kabaddi': '7', 'Kho-Kho': '9', 'Turf Cricket': '6'};
+  var squadBySport = {'Volleyball': '6+6', 'Kabaddi': '7+7', 'Kho-Kho': '9+3', 'Turf Cricket': '6'};
   function showCategoryFields(){
     var isTeam = currentType() === 'team';
     var squad = isTeam ? squadBySport[eventSelect.value.split(' - ')[0]] : null;
@@ -1871,9 +1870,8 @@
   }
   setTimeout(animateCounters, 250);
 
-  var savedLang = null;
-  try{ savedLang = localStorage.getItem('lang'); }catch(e){}
-  if(savedLang === 'ta') applyLang('ta', false);
+  // Tamil is the default on every visit; visitors can switch to English with the toggle.
+  applyLang('ta', false);
 })();
 </script>
 

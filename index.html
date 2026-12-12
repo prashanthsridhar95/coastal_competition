@@ -477,6 +477,7 @@
     font-family:inherit; font-size:0.95rem; background:var(--white); color:var(--ink);
   }
   .field input:focus, .field select:focus{border-color:var(--teal);}
+  .field select:disabled{background-color:var(--sand-2); color:#7a8791; cursor:not-allowed; opacity:1;}
   .field select{
     -webkit-appearance:none; -moz-appearance:none; appearance:none;
     padding-right:42px; cursor:pointer;
@@ -1115,7 +1116,7 @@
                   </div>
                   <div class="field">
                     <label for="district">District <span class="req">*</span></label>
-                    <select id="district" required>
+                    <select id="district" required disabled>
                       <option value="">Select cluster first</option>
                     </select>
                   </div>
@@ -1630,6 +1631,7 @@
     });
     keepValue(districtSelect, prev);
     if(list.length === 1) districtSelect.value = list[0];
+    districtSelect.disabled = !list.length;
   }
   clusterSelect.addEventListener('change', function(){ districtSelect.value = ''; renderDistricts(); });
 

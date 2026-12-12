@@ -1563,10 +1563,10 @@
   }
   // Turf Cricket is one open bracket, so it has no category dropdown.
   // Team size is fixed by the sport (playing squad + substitutes). Turf Cricket's size isn't set, so no field.
-  var squadBySport = {'Volleyball': '6', 'Kabaddi': '7', 'Kho-Kho': '9'};
+  var squadBySport = {'Volleyball': '6', 'Kabaddi': '7', 'Kho-Kho': '9', 'Turf Cricket': '6'};
   function showCategoryFields(){
     var isTeam = currentType() === 'team';
-    var squad = isTeam ? squadBySport[eventSelect.value] : null;
+    var squad = isTeam ? squadBySport[eventSelect.value.split(' - ')[0]] : null;
     squadSizeField.style.display = squad ? '' : 'none';
     document.getElementById('squadSize').value = squad || '';
     teamCategoryField.style.display = (isTeam && !isTurf()) ? '' : 'none';

@@ -1064,7 +1064,7 @@
               </fieldset>
 
               <fieldset>
-                <legend>Participant / captain details</legend>
+                <legend id="detailsLegend">Captain details</legend>
                 <div class="two-col">
                   <div class="field">
                     <label for="fullName">Full name <span class="req">*</span></label>
@@ -1304,7 +1304,6 @@
  "Choose your event": "உங்கள் போட்டியைத் தேர்ந்தெடுக்கவும்",
  "Team name": "அணியின் பெயர்",
  "Number of players": "வீரர்களின் எண்ணிக்கை",
- "Participant / captain details": "பங்கேற்பாளர் / அணித் தலைவர் விவரங்கள்",
  "Full name": "முழுப் பெயர்",
  "Gender": "பாலினம்",
  "Select": "தேர்ந்தெடுக்கவும்",
@@ -1387,7 +1386,9 @@
  "Open (all ages)": "திறந்த பிரிவு (அனைத்து வயதினர்)",
  "Coastal Area Fisherman": "கடலோரப் பகுதி மீனவர்",
  "Empowerment Trust": "அதிகாரமளிப்பு அறக்கட்டளை",
- "Coastal Area Fisherman Empowerment Trust": "கடலோரப் பகுதி மீனவர் அதிகாரமளிப்பு அறக்கட்டளை"
+ "Coastal Area Fisherman Empowerment Trust": "கடலோரப் பகுதி மீனவர் அதிகாரமளிப்பு அறக்கட்டளை",
+ "Captain details": "அணித் தலைவர் விவரங்கள்",
+ "Participant details": "பங்கேற்பாளர் விவரங்கள்"
 };
   var lang = 'en';
   function t(s){ return (lang === 'ta' && TA[s]) || s; }
@@ -1570,6 +1571,7 @@
     document.getElementById('squadSize').value = squad || '';
     teamCategoryField.style.display = (isTeam && !isTurf()) ? '' : 'none';
     indivCategoryField.style.display = isTeam ? 'none' : '';
+    setText(document.getElementById('detailsLegend'), isTeam ? 'Captain details' : 'Participant details');
   }
 
   function updateEventOptions(){

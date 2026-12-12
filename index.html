@@ -156,8 +156,23 @@
   .hero-scene{position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
   .hero .wrap{
     position:relative; z-index:2;
-    max-width:760px;
+    max-width:1120px;
     padding-bottom:118px;
+  }
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:48px; align-items:center;}
+  .hero-text{max-width:690px;}
+  .hero-csc{
+    background:#fff; border-radius:24px; padding:12px; line-height:0;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+  }
+  .hero-csc img{display:block; width:clamp(260px, 27vw, 360px); height:auto; border-radius:14px;}
+  .hero-org{margin:14px 0 18px; font-size:0.95rem; font-weight:600; color:rgba(255,255,255,0.92);}
+  .hero-org .by{color:var(--gold); text-transform:uppercase; letter-spacing:0.06em; font-size:0.75rem; font-weight:700; margin-right:6px;}
+  html[lang="ta"] .hero-org .by{text-transform:none; letter-spacing:normal; font-size:0.85rem;}
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr; gap:26px;}
+    .hero-csc{order:-1; justify-self:start;}
+    .hero-csc img{width:170px;}
   }
   .hero-logo{
     width:84px; height:84px; border-radius:14px; background:var(--white);
@@ -286,6 +301,7 @@
   .icon-badge.c-coral{background:var(--coral);}
   .event-card h3{font-size:1.2rem;}
   .event-card p{margin:0; font-size:0.92rem; color:#43545f; flex-grow:1;}
+  input[readonly]{background:var(--sand-2); color:var(--navy); font-weight:600; cursor:default;}
   .chip-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;}
   .chip{
     display:inline-flex; align-items:center; gap:5px;
@@ -745,19 +761,19 @@
 
   <header class="hero">
     <div class="wrap">
-      <div>
-        <div class="hero-logos">
-          <img class="hero-logo" src="images/logo.jpg" alt="Coastal Sports Championship logo">
-          <span class="cafe-chip"><img src="images/cafe-logo-horizontal.png" alt="CAFE — Coastal Area Fisherman Empowerment Trust logo"></span>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="hero-eyebrow">Tamil Nadu &amp; Puducherry · Coastal Villages</div>
+          <h1>COASTAL SPORTS<br>CHAMPIONSHIP<span>.</span></h1>
+          <div class="hero-org"><span class="by">Organised by</span> Coastal Area Fisherman Empowerment Trust</div>
+          <p class="sub">A championship built for India's fishing-community youth — six sports, three age categories, and <span class="accent-italic">one shot at the finals</span>, spanning 608 villages along the coast.</p>
+          <div class="theme-line">"Healthy Youth – Strong Coast – Strong Nation"</div>
+          <div class="hero-ctas">
+            <button class="btn btn-gold" id="heroRegisterBtn">Register your entry</button>
+            <button class="btn btn-outline" data-scroll="events">See the events</button>
+          </div>
         </div>
-        <div class="hero-eyebrow">Tamil Nadu &amp; Puducherry · Coastal Villages</div>
-        <h1>COASTAL SPORTS<br>CHAMPIONSHIP<span>.</span></h1>
-        <p class="sub">A championship built for India's fishing-community youth — six sports, three age categories, and <span class="accent-italic">one shot at the finals</span>, spanning 608 villages along the coast.</p>
-        <div class="theme-line">"Healthy Youth – Strong Coast – Strong Nation"</div>
-        <div class="hero-ctas">
-          <button class="btn btn-gold" id="heroRegisterBtn">Register your entry</button>
-          <button class="btn btn-outline" data-scroll="events">See the events</button>
-        </div>
+        <div class="hero-csc"><img src="images/csc-logo.jpg" alt="Coastal Sports Championship logo"></div>
       </div>
     </div>
   </header>
@@ -1042,7 +1058,7 @@
                 </div>
                 <div class="field" id="squadSizeField">
                   <label for="squadSize">Number of players</label>
-                  <input type="number" id="squadSize" min="1" max="20" placeholder="e.g. 12">
+                  <input type="text" id="squadSize" readonly tabindex="-1">
                 </div>
               </fieldset>
 
@@ -1319,7 +1335,7 @@
  "Championship": "சாம்பியன்ஷிப்",
  "Registration": "பதிவு",
  "Coastal Sports Championship · Tamil Nadu & Puducherry": "கடலோர விளையாட்டு சாம்பியன்ஷிப் · தமிழ்நாடு & புதுச்சேரி",
- "Organised by": "ஏற்பாடு",
+ "Organised by": "ஏற்பாடு:",
  "Coastal Sports Championship logo": "கடலோர விளையாட்டு சாம்பியன்ஷிப் சின்னம்",
  "CAFE — Coastal Area Fisherman Empowerment Trust logo": "CAFE — கடலோரப் பகுதி மீனவர் அதிகாரமளிப்பு அறக்கட்டளை சின்னம்",
  "Fishermen pushing their boat into the surf at sunrise on the Tamil Nadu coast": "தமிழ்நாடு கடற்கரையில் சூரிய உதயத்தில் மீனவர்கள் தங்கள் படகை அலையில் தள்ளுகின்றனர்",
@@ -1369,7 +1385,8 @@
  "Team and individual events have their own categories. Turf Cricket - Super 6 is the one event open to all ages.": "குழு மற்றும் தனிநபர் போட்டிகளுக்கு தனித்தனி பிரிவுகள் உள்ளன. டர்ஃப் கிரிக்கெட் - சூப்பர் 6 அனைத்து வயதினருக்கும் திறந்த ஒரே போட்டி.",
  "Open (all ages)": "திறந்த பிரிவு (அனைத்து வயதினர்)",
  "Coastal Area Fisherman": "கடலோரப் பகுதி மீனவர்",
- "Empowerment Trust": "அதிகாரமளிப்பு அறக்கட்டளை"
+ "Empowerment Trust": "அதிகாரமளிப்பு அறக்கட்டளை",
+ "Coastal Area Fisherman Empowerment Trust": "கடலோரப் பகுதி மீனவர் அதிகாரமளிப்பு அறக்கட்டளை"
 };
   var lang = 'en';
   function t(s){ return (lang === 'ta' && TA[s]) || s; }
@@ -1543,8 +1560,13 @@
     return (currentType() === 'team' ? teamCategory : indivCategory).value;
   }
   // Turf Cricket is one open bracket, so it has no category dropdown.
+  // Team size is fixed by the sport (playing squad + substitutes). Turf Cricket's size isn't set, so no field.
+  var squadBySport = {'Volleyball': '6+6', 'Kabaddi': '7+7', 'Kho-Kho': '9+3'};
   function showCategoryFields(){
     var isTeam = currentType() === 'team';
+    var squad = isTeam ? squadBySport[eventSelect.value] : null;
+    squadSizeField.style.display = squad ? '' : 'none';
+    document.getElementById('squadSize').value = squad || '';
     teamCategoryField.style.display = (isTeam && !isTurf()) ? '' : 'none';
     indivCategoryField.style.display = isTeam ? 'none' : '';
   }
@@ -1565,7 +1587,6 @@
     }));
     var isTeam = type === 'team';
     teamNameField.style.display = isTeam ? '' : 'none';
-    squadSizeField.style.display = isTeam ? '' : 'none';
     showCategoryFields();
     document.getElementById('teamName').required = isTeam;
   }

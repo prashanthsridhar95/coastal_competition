@@ -545,7 +545,7 @@
 
   /* ---------- FOOTER ---------- */
   footer{background:var(--ink-black); color:rgba(255,255,255,0.65); padding:52px 0 28px;}
-  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:30px; margin-bottom:30px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.3fr; gap:30px; margin-bottom:30px;}
   footer h4{color:var(--white); font-family:'Work Sans',sans-serif; font-weight:700; font-size:0.9rem; margin-bottom:12px;}
   .footer-brand{font-family:var(--accent-font); font-style:italic; font-weight:600; font-size:1.4rem; color:var(--white); margin-bottom:10px;}
   footer p, footer li{font-size:0.85rem; line-height:1.7;}
@@ -716,6 +716,11 @@
   }
   .hero-logos .cafe-chip{height:112px; box-sizing:border-box; display:flex; align-items:center;}
   .hero-logos .cafe-chip img{display:block; height:100%; width:auto;}
+  .footer-contact a{color:rgba(255,255,255,0.85); text-decoration:none; overflow-wrap:anywhere;}
+  .footer-contact a:hover{color:var(--gold); text-decoration:underline;}
+  .social-row{display:flex; gap:12px; margin-top:14px;}
+  .social{width:40px; height:40px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:var(--white); background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.25); transition:background .2s, color .2s, transform .2s;}
+  .social:hover{background:var(--gold); color:var(--navy); transform:translateY(-2px);}
   .footer-org{margin-top:22px;}
   .footer-org .lbl{display:block; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:8px;}
   .footer-org .cafe-chip{display:inline-block; box-shadow:none;}
@@ -1203,6 +1208,17 @@
           <li><button class="link-btn" style="color:inherit; padding:0;" id="footerRegisterBtn">Registration</button></li>
         </ul>
       </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li><a href="mailto:cafetrust05@gmail.com">cafetrust05@gmail.com</a></li>
+          <li><a href="tel:+919087000719">9087000719</a></li>
+        </ul>
+        <div class="social-row">
+          <a class="social" href="https://www.facebook.com/share/14wRTVhEyXz" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.500h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.900 1.4-3.900 4v2.2H7.900v3h2.6V21z"/></svg></a>
+          <a class="social" href="https://www.instagram.com/cafe_trust_tn" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg></a>
+        </div>
+      </div>
     </div>
     <div class="footer-bottom">
       <span>Coastal Sports Championship · Tamil Nadu &amp; Puducherry</span>
@@ -1424,7 +1440,8 @@
  "Karaikkal": "காரைக்கால்",
  "Villupuram": "விழுப்புரம்",
  "Cuddalore": "கடலூர்",
- "Kanchipuram & Chengalpattu": "காஞ்சிபுரம் & செங்கல்பட்டு"
+ "Kanchipuram & Chengalpattu": "காஞ்சிபுரம் & செங்கல்பட்டு",
+ "Contact": "தொடர்புக்கு"
 };
   var lang = 'en';
   function t(s){ return (lang === 'ta' && TA[s]) || s; }

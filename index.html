@@ -675,7 +675,12 @@
   }
 
   /* ---------- CAFE LOGO ---------- */
-  .brand .cafe-chip{padding:0; border-radius:12px; box-shadow:none; background:#F6EFE4; overflow:hidden; line-height:0;}
+  .brand-name{
+    font-family:'Work Sans',sans-serif; font-weight:700; font-size:0.74rem; line-height:1.3;
+    letter-spacing:0.05em; text-transform:uppercase; color:var(--white);
+  }
+  html[lang="ta"] .brand-name{text-transform:none; letter-spacing:normal; font-size:0.8rem;}
+  .brand .cafe-chip{flex:none; padding:0; border-radius:12px; box-shadow:none; background:#F6EFE4; overflow:hidden; line-height:0;}
   .brand .cafe-chip img{display:block; width:46px; height:46px;}
   .hero-logos{display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:26px;}
   .hero-logos .hero-logo{margin-bottom:0; width:112px; height:112px;}
@@ -719,6 +724,7 @@
   <div class="wrap">
     <div class="brand">
       <span class="cafe-chip"><img src="images/cafe-logo-icon.png" alt="CAFE — Coastal Area Fisherman Empowerment Trust logo"></span>
+      <span class="brand-name">Coastal Area Fisherman<br>Empowerment Trust</span>
     </div>
     <div class="nav-links" id="navLinks">
       <button class="link-btn" data-scroll="about">About</button>
@@ -1361,7 +1367,9 @@
  "Men · Women": "ஆண்கள் · பெண்கள்",
  "Above 19": "19-க்கு மேல்",
  "Team and individual events have their own categories. Turf Cricket - Super 6 is the one event open to all ages.": "குழு மற்றும் தனிநபர் போட்டிகளுக்கு தனித்தனி பிரிவுகள் உள்ளன. டர்ஃப் கிரிக்கெட் - சூப்பர் 6 அனைத்து வயதினருக்கும் திறந்த ஒரே போட்டி.",
- "Open (all ages)": "திறந்த பிரிவு (அனைத்து வயதினர்)"
+ "Open (all ages)": "திறந்த பிரிவு (அனைத்து வயதினர்)",
+ "Coastal Area Fisherman": "கடலோரப் பகுதி மீனவர்",
+ "Empowerment Trust": "அதிகாரமளிப்பு அறக்கட்டளை"
 };
   var lang = 'en';
   function t(s){ return (lang === 'ta' && TA[s]) || s; }

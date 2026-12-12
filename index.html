@@ -1114,9 +1114,15 @@
                     </select>
                   </div>
                   <div class="field">
-                    <label for="village">Village <span class="req">*</span></label>
-                    <input type="text" id="village" required>
+                    <label for="district">District <span class="req">*</span></label>
+                    <select id="district" required>
+                      <option value="">Select cluster first</option>
+                    </select>
                   </div>
+                </div>
+                <div class="field">
+                  <label for="village">Village <span class="req">*</span></label>
+                  <input type="text" id="village" required>
                 </div>
                 <div class="field">
                   <label for="emergency">Emergency contact number</label>
@@ -1405,7 +1411,19 @@
  "Captain details": "அணித் தலைவர் விவரங்கள்",
  "Participant details": "பங்கேற்பாளர் விவரங்கள்",
  "Open for all ages": "அனைத்து வயதினருக்கும்",
- "6 players": "6 வீரர்கள்"
+ "6 players": "6 வீரர்கள்",
+ "District": "மாவட்டம்",
+ "Select district": "மாவட்டத்தைத் தேர்ந்தெடுக்கவும்",
+ "Select cluster first": "முதலில் மண்டலத்தைத் தேர்ந்தெடுக்கவும்",
+ "Thoothukudi": "தூத்துக்குடி",
+ "Tirunelveli": "திருநெல்வேலி",
+ "Tiruvarur": "திருவாரூர்",
+ "Thanjavur": "தஞ்சாவூர்",
+ "Pudhukottai": "புதுக்கோட்டை",
+ "Karaikkal": "காரைக்கால்",
+ "Villupuram": "விழுப்புரம்",
+ "Cuddalore": "கடலூர்",
+ "Kanchipuram & Chengalpattu": "காஞ்சிபுரம் & செங்கல்பட்டு"
 };
   var lang = 'en';
   function t(s){ return (lang === 'ta' && TA[s]) || s; }
@@ -1450,7 +1468,7 @@
     document.querySelectorAll('.lang-toggle button').forEach(function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
     });
-    if(typeof updateEventOptions === 'function'){ updateEventOptions(); renderReadout(); renderConfirmSummary(); }
+    if(typeof updateEventOptions === 'function'){ renderDistricts(); updateEventOptions(); renderReadout(); renderConfirmSummary(); }
     if(persist){ try{ localStorage.setItem('lang', lang); }catch(e){} }
   }
   document.querySelectorAll('.lang-toggle button').forEach(function(b){
@@ -1492,6 +1510,7 @@
     document.getElementById('confirmPanel').classList.remove('show');
     document.getElementById('formCard').style.display = '';
     document.getElementById('regForm').reset();
+    renderDistricts();
     lastEntry = null;
     clearText(readout); readout.classList.remove('show');
     updateEventOptions();
@@ -1591,6 +1610,30 @@
     setText(document.getElementById('detailsLegend'), isTeam ? 'Captain details' : 'Participant details');
   }
 
+  var districtsByCluster = {
+    'Ramanathapuram': ['Ramanathapuram','Thoothukudi','Tirunelveli'],
+    'Nagapattinam': ['Nagapattinam','Tiruvarur','Thanjavur','Pudhukottai'],
+    'Puducherry': ['Karaikkal','Villupuram','Cuddalore','Puducherry'],
+    'Chennai': ['Chennai','Kanchipuram & Chengalpattu'],
+    'Thiruvallur': ['Thiruvallur']
+  };
+  var clusterSelect = document.getElementById('cluster');
+  var districtSelect = document.getElementById('district');
+  function renderDistricts(){
+    var prev = districtSelect.value;
+    var list = districtsByCluster[clusterSelect.value] || [];
+    districtSelect.innerHTML = '';
+    var ph = document.createElement('option');
+    ph.value = ''; ph.textContent = t(list.length ? 'Select district' : 'Select cluster first');
+    districtSelect.appendChild(ph);
+    list.forEach(function(d){
+      var o = document.createElement('option'); o.value = d; o.textContent = t(d); districtSelect.appendChild(o);
+    });
+    keepValue(districtSelect, prev);
+    if(list.length === 1) districtSelect.value = list[0];
+  }
+  clusterSelect.addEventListener('change', function(){ districtSelect.value = ''; renderDistricts(); });
+
   function updateEventOptions(){
     var type = currentType();
     var prev = eventSelect.value;
@@ -1658,12 +1701,13 @@
     var age = parseInt(ageInput.value, 10);
     var phone = document.getElementById('phone').value.trim();
     var cluster = document.getElementById('cluster').value;
+    var district = districtSelect.value;
     var village = document.getElementById('village').value.trim();
     var emergency = document.getElementById('emergency').value.trim();
     var pledged = document.getElementById('pledgeCheck').checked;
 
     var valid = true;
-    if(!fullName || !gender || !age || !phone || !cluster || !village || !pledged) valid = false;
+    if(!fullName || !gender || !age || !phone || !cluster || !district || !village || !pledged) valid = false;
     if(type === 'team' && !teamName) valid = false;
     var category = currentCategory();
     if(isTurf() ? (age < 9 || age > 99) : (!category || !ageFitsCategory(age, category))) valid = false;
@@ -1688,6 +1732,7 @@
       category: category,
       phone: phone,
       cluster: cluster,
+      district: district,
       village: village,
       emergency: emergency,
       submittedAt: new Date().toISOString()
@@ -1730,6 +1775,7 @@
       ['Event', entry.event, true],
       ['Category', entry.category, true],
       ['Cluster', entry.cluster, true],
+      ['District', entry.district, true],
       ['Village', entry.village, false]
     ];
     if(entry.teamName) rows.splice(2, 0, ['Team', entry.teamName, false]);

@@ -37,3 +37,19 @@ function fixOldRows(){
   sheet.getRange(FIRST_ROW, 13, n, 1).clearContent();       // blank District (M)
   Logger.log('Moved Village/Emergency for rows ' + FIRST_ROW + '-' + LAST_ROW + '.');
 }
+
+// One-time fix for row 11 (a registration saved by the old deployed version).
+function fixRow11(){
+  var sheet = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
+  var r = 11;
+  var v = sheet.getRange(r, 13, 1, 2).getValues();           // M:N  (village, emergency)
+  if(sheet.getRange(r, 15).getValue() !== ''){ Logger.log('Row 11 already has data in O - not changed.'); return; }
+  sheet.getRange(r, 14, 1, 2).setValues(v);
+  sheet.getRange(r, 13).clearContent();
+  Logger.log('Row 11 fixed.');
+}
+
+// Open the web app URL in a browser to confirm which version is live.
+function doGet(){
+  return ContentService.createTextOutput('CSC registration endpoint - columns v2: Cluster, District, Village, Emergency');
+}

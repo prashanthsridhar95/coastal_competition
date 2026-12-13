@@ -17,3 +17,23 @@ function doPost(e){
   return ContentService.createTextOutput(JSON.stringify({ok:true}))
     .setMimeType(ContentService.MimeType.JSON);
 }
+
+// ONE-TIME FIX for the first 9 registrations (rows 2-10), which were saved
+// before the District column was in place: they have Village in column M and
+// Emergency Contact in column N. This moves them to N and O and leaves the
+// District cell (M) blank. Run it ONCE from the Apps Script editor
+// (select fixOldRows -> Run), then you can delete this function.
+function fixOldRows(){
+  var FIRST_ROW = 2, LAST_ROW = 10;
+  var sheet = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
+  var n = LAST_ROW - FIRST_ROW + 1;
+  var range = sheet.getRange(FIRST_ROW, 13, n, 2);          // M:N
+  var values = range.getValues();
+  // Safety: do nothing if already fixed (column M empty in every row) or if column O already has data.
+  var already = values.every(function(r){ return r[0] === '' ; });
+  var oHasData = sheet.getRange(FIRST_ROW, 15, n, 1).getValues().some(function(r){ return r[0] !== ''; });
+  if(already || oHasData){ Logger.log('Nothing changed: rows look already fixed.'); return; }
+  sheet.getRange(FIRST_ROW, 14, n, 2).setValues(values);    // write to N:O
+  sheet.getRange(FIRST_ROW, 13, n, 1).clearContent();       // blank District (M)
+  Logger.log('Moved Village/Emergency for rows ' + FIRST_ROW + '-' + LAST_ROW + '.');
+}
